@@ -1,0 +1,6 @@
+{
+  "name": "Здоровье",
+  "description": "Полнофункциональное приложение для контроля здоровья, сна, питания, лекарств, замеров тела, ментального баланса и цикла с ИИ-аналитикой.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

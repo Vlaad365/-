@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User health profile and daily targets.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "stepGoal": { "type": "integer", "description": "Daily step goal" },
+        "waterGoalMl": { "type": "integer", "description": "Daily water goal in ml" },
+        "calorieGoal": { "type": "integer", "description": "Daily calorie intake goal" },
+        "sleepGoalMinutes": { "type": "integer", "description": "Daily sleep goal in minutes" },
+        "targetWeightKg": { "type": "number", "description": "Target body weight in kg" },
+        "cycleLengthDays": { "type": "integer", "description": "Average cycle length in days" },
+        "periodLengthDays": { "type": "integer", "description": "Average menstruation length in days" },
+        "cycleTrackingEnabled": { "type": "boolean", "description": "Whether cycle tracking tab/cards are enabled" },
+        "stepSensorEnabled": { "type": "boolean", "description": "Whether device step sensor is enabled" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "stepGoal",
+        "waterGoalMl",
+        "calorieGoal",
+        "sleepGoalMinutes",
+        "targetWeightKg",
+        "cycleLengthDays",
+        "periodLengthDays",
+        "cycleTrackingEnabled",
+        "stepSensorEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Daily steps and workout session entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "yyyy-MM-dd" },
+        "steps": { "type": "integer" },
+        "workoutType": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "caloriesBurned": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "steps", "workoutType", "durationMinutes", "caloriesBurned", "createdAt", "updatedAt"]
+    },
+    "SleepLog": {
+      "title": "SleepLog",
+      "description": "Daily sleep duration and quality log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "yyyy-MM-dd" },
+        "bedTime": { "type": "string" },
+        "wakeTime": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "quality": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "bedTime", "wakeTime", "durationMinutes", "quality", "createdAt", "updatedAt"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Single water intake record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "yyyy-MM-dd" },
+        "amountMl": { "type": "integer" },
+        "timeLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "amountMl", "timeLabel", "createdAt", "updatedAt"]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Meal and macronutrient log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "yyyy-MM-dd" },
+        "mealType": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"] },
+        "title": { "type": "string" },
+        "calories": { "type": "integer" },
+        "proteinGrams": { "type": "integer" },
+        "fatGrams": { "type": "integer" },
+        "carbsGrams": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "mealType", "title", "calories", "proteinGrams", "fatGrams", "carbsGrams", "createdAt", "updatedAt"]
+    },
+    "Medication": {
+      "title": "Medication",
+      "description": "Medication or vitamin schedule item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "dosage": { "type": "string" },
+        "scheduleSlot": { "type": "string", "enum": ["MORNING", "AFTERNOON", "EVENING", "BEDTIME"] },
+        "reminderHour": { "type": "integer" },
+        "reminderMinute": { "type": "integer" },
+        "reminderEnabled": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "dosage", "scheduleSlot", "reminderHour", "reminderMinute", "reminderEnabled", "active", "createdAt", "updatedAt"]
+    },
+    "MedicationIntake": {
+      "title": "MedicationIntake",
+      "description": "Daily medication intake check-off.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "medicationId": { "type": "string" },
+        "medicationName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "taken": { "type": "boolean" },
+        "takenTimeLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "medicationId", "medicationName", "dateKey", "taken", "takenTimeLabel", "createdAt", "updatedAt"]
+    },
+    "BodyMetric": {
+      "title": "BodyMetric",
+      "description": "Pulse, blood pressure, weight, and body circumferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "heartRateBpm": { "type": "integer" },
+        "systolicMmHg": { "type": "integer" },
+        "diastolicMmHg": { "type": "integer" },
+        "weightKg": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "hipsCm": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "createdAt", "updatedAt"]
+    },
+    "MoodLog": {
+      "title": "MoodLog",
+      "description": "Mental health, mood, stress, and breathing session log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "moodScore": { "type": "integer" },
+        "stressLevel": { "type": "integer" },
+        "emotionTags": { "type": "array", "description": "Up to 10 emotion tags" },
+        "breathingTechnique": { "type": "string" },
+        "breathingMinutes": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "moodScore", "stressLevel", "emotionTags", "createdAt", "updatedAt"]
+    },
+    "CycleLog": {
+      "title": "CycleLog",
+      "description": "Women's health cycle phase and symptom log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "flowLevel": { "type": "string", "enum": ["NONE", "LIGHT", "MEDIUM", "HEAVY"] },
+        "phase": { "type": "string", "enum": ["MENSTRUAL", "FOLLICULAR", "OVULATION", "LUTEAL"] },
+        "symptoms": { "type": "array", "description": "Up to 12 symptom tags" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "flowLevel", "phase", "symptoms", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and daily health goals"
+    },
+    "/users/{userId}/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "User activity and step logs"
+    },
+    "/users/{userId}/sleepLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SleepLog" },
+      "description": "User sleep duration and quality logs"
+    },
+    "/users/{userId}/waterLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "User hydration logs"
+    },
+    "/users/{userId}/mealLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "User nutrition and meal logs"
+    },
+    "/users/{userId}/medications/{medId}": {
+      "schema": { "$ref": "#/entities/Medication" },
+      "description": "User medications and vitamin reminders"
+    },
+    "/users/{userId}/medicationIntakes/{intakeId}": {
+      "schema": { "$ref": "#/entities/MedicationIntake" },
+      "description": "User daily medication intake records"
+    },
+    "/users/{userId}/bodyMetrics/{metricId}": {
+      "schema": { "$ref": "#/entities/BodyMetric" },
+      "description": "User pulse, blood pressure, weight, and body measurements"
+    },
+    "/users/{userId}/moodLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MoodLog" },
+      "description": "User mood, stress, and breathing practice logs"
+    },
+    "/users/{userId}/cycleLogs/{logId}": {
+      "schema": { "$ref": "#/entities/CycleLog" },
+      "description": "User menstrual cycle and symptom logs"
+    }
+  }
+}
